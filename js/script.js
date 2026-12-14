@@ -46,11 +46,9 @@ document.addEventListener("DOMContentLoaded", function () {
 //  Mobile nav script
 function toggleMenu() {
   const menu = document.getElementById("menu");
-  const content = document.getElementById("content");
   const hamburger = document.querySelector(".hamburger");
   menu.classList.toggle("active");
   hamburger.classList.toggle("is-open");
-  content.classList.toggle("create-margin");
 }
 
 // Function to check if we're on mobile/tablet (768px and below)
@@ -97,7 +95,6 @@ document.addEventListener("DOMContentLoaded", function () {
 // Close menu when clicking outside of it
 document.addEventListener("click", function (event) {
   const menu = document.getElementById("menu");
-  const content = document.getElementById("content");
   const hamburgerButton = document.querySelector(".hamburger");
 
   // Check if the menu is currently active
@@ -110,9 +107,6 @@ document.addEventListener("click", function (event) {
     ) {
       menu.classList.remove("active");
       document.querySelector(".hamburger").classList.remove("is-open");
-      if (content) {
-        content.classList.remove("create-margin");
-      }
     }
   }
 });
@@ -163,3 +157,18 @@ document.querySelectorAll(".motion-word").forEach((el) => {
     )
     .join("");
 });
+
+// Shuffle homepage tiles, keeping the first few in place
+const cardGrid = document.querySelector(".card-container");
+
+if (cardGrid) {
+  const PINNED = 0;// Number of cards to keep in place at the start of the grid
+  const rest = [...cardGrid.children].slice(PINNED);
+
+  for (let i = rest.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [rest[i], rest[j]] = [rest[j], rest[i]];
+  }
+
+  cardGrid.append(...rest);
+}
