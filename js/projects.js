@@ -60,6 +60,7 @@ const projectsData = [
     title: "Corporate Let",
     image: "../assets/Project tiles/Interior-min.jpg",
     alt: "Interior design for corporate rental showing clean, modern living space",
+    hidden: true,
   },
   {
     slug: "black-moss-shell",
@@ -87,7 +88,7 @@ function shuffleArray(array) {
 function loadOtherProjects() {
   const currentSlug = getCurrentProjectSlug();
   const otherProjects = projectsData.filter(
-    (project) => project.slug !== currentSlug,
+    (project) => !project.hidden && project.slug !== currentSlug,
   );
 
   // Randomize the order of projects
